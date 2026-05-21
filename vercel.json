@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "website/server.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "website/server.js" }
+  ],
+  "env": {
+    "ADMIN_PASSWORD": "Z1",
+    "SESSION_SECRET": "ala-bot-random-secret-key-2026",
+    "PORT": "3000"
+  }
+}

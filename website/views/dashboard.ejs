@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>علا - لوحة التحكم</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="navbar">
+            <div class="nav-brand">🤖 علا</div>
+            <div class="nav-user">
+                <span>👑 الأدمن</span>
+                <a href="/logout" class="btn btn-small">خروج</a>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>⚙️ إعدادات الإشراف</h3>
+                    <ul class="nav-menu">
+                        <li class="nav-item active" data-section="general">⚙️ عام</li>
+                        <li class="nav-item" data-section="moderation-commands">🔨 أوامر الإشراف</li>
+                        <li class="nav-item" data-section="automod">🤖 المشرف الآلي</li>
+                        <li class="nav-item" data-section="protection">🛡️ الحماية</li>
+                        <li class="nav-item" data-section="logs">⏱️ السجلات</li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>📋 الإعدادات العامة</h3>
+                    <ul class="nav-menu">
+                        <li class="nav-item" data-section="tickets">🎟️ التذاكر</li>
+                        <li class="nav-item" data-section="welcome">👤 الترحيب</li>
+                        <li class="nav-item" data-section="utility-commands">⌨️ الأوامر</li>
+                        <li class="nav-item" data-section="auto-reply">💬 الرد التلقائي</li>
+                        <li class="nav-item" data-section="embed-maker">🖼️ صانع الإمبد</li>
+                        <li class="nav-item" data-section="applications">📝 نظام التقديم</li>
+                        <li class="nav-item" data-section="colors">🎨 الألوان</li>
+                        <li class="nav-item" data-section="levels">🏆 المستويات</li>
+                        <li class="nav-item" data-section="rules">📜 القواعد</li>
+                        <li class="nav-item" data-section="bots">🤖 إضافات البوت</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- ⚙️ عام -->
+                <section id="general" class="section active">
+                    <h2>⚙️ عام</h2>
+                    <p class="section-desc">إعدادات أساسية للسيرفر</p>
+                    <div class="settings-group">
+                        <div class="form-row">
+                            <label>لغة البوت</label>
+                            <select id="gen-language">
+                                <option value="ar">العربية 🇸🇦</option>
+                                <option value="en">English 🇺🇸</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>لون الإمبد الافتراضي</label>
+                            <div class="color-picker-row">
+                                <input type="color" id="gen-embed-color" value="#5865F2">
+                                <input type="text" id="gen-embed-color-text" value="#5865F2" maxlength="7">
+                            </div>
+                            <small>هذا اللون سيستخدم في جميع رسائل الإمبد الافتراضية</small>
+                        </div>
+                        <div class="form-row">
+                            <label>عنوان الإمبد</label>
+                            <input type="text" id="gen-embed-title" placeholder="علا - بوت دسكورد">
+                        </div>
+                        <div class="form-row">
+                            <label>وصف الإمبد</label>
+                            <textarea id="gen-embed-desc" rows="2" placeholder="بوت شامل لإدارة سيرفرك"></textarea>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>الرتب التلقائية</h3>
+                        <p class="section-desc">رتب تمنح تلقائياً للأعضاء الجدد</p>
+                        <div class="form-row">
+                            <label>رتب المستخدمين</label>
+                            <div class="multi-select" id="gen-auto-role-users">
+                                <div class="multi-select-display" onclick="this.nextElementSibling.classList.toggle('show')">
+                                    <span class="placeholder">اختر الرتب...</span>
+                                </div>
+                                <div class="multi-select-dropdown">
+                                    <input type="text" placeholder="بحث..." class="multi-select-search">
+                                    <div class="multi-select-options"></div>
+                                </div>
+                            </div>
+                            <small>الرتب التي سيحصل عليها المستخدمين الجدد تلقائياً</small>
+                        </div>
+                        <div class="form-row">
+                            <label>رتب البوتات</label>
+                            <div class="multi-select" id="gen-auto-role-bots">
+                                <div class="multi-select-display" onclick="this.nextElementSibling.classList.toggle('show')">
+                                    <span class="placeholder">اختر الرتب...</span>
+                                </div>
+                                <div class="multi-select-dropdown">
+                                    <input type="text" placeholder="بحث..." class="multi-select-search">
+                                    <div class="multi-select-options"></div>
+                                </div>
+                            </div>
+                            <small>الرتب التي سيحصل عليها البوتات الجدد تلقائياً</small>
+                        </div>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveGeneral()">💾 حفظ</button>
+                        <button class="btn btn-cancel" onclick="loadGeneral()">❌ إلغاء</button>
+                    </div>
+                </section>
+
+                <!-- 🔨 أوامر الإشراف -->
+                <section id="moderation-commands" class="section">
+                    <h2>🔨 أوامر الإشراف</h2>
+                    <div class="commands-grid">
+                        <div class="commands-column">
+                            <h3>العمود الأول</h3>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="ban"><span class="cmd-name">/ban</span><span class="cmd-desc">حظر عضو من السيرفر</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="hide"><span class="cmd-name">/hide</span><span class="cmd-desc">إخفاء روم عن الأعضاء</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="move"><span class="cmd-name">/move</span><span class="cmd-desc">نقل الأعضاء بين رومات الصوت</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="show"><span class="cmd-name">/show</span><span class="cmd-desc">إظهار روم مخفي</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="untimeout"><span class="cmd-name">/untimeout</span><span class="cmd-desc">إلغاء الإسكات عن عضو</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="vmute"><span class="cmd-name">/vmute</span><span class="cmd-desc">كتم عضو في الصوت</span></label>
+                        </div>
+                        <div class="commands-column">
+                            <h3>العمود الثاني</h3>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="unban"><span class="cmd-name">/unban</span><span class="cmd-desc">إلغاء حظر عضو</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="kick"><span class="cmd-name">/kick</span><span class="cmd-desc">طرد عضو من السيرفر</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="role"><span class="cmd-name">/role</span><span class="cmd-desc">إضافة أو إزالة الرتب لعضو</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="timeout"><span class="cmd-name">/timeout</span><span class="cmd-desc">إسكات عضو مؤقتاً</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="unwarn"><span class="cmd-name">/unwarn</span><span class="cmd-desc">إزالة إنذار عن عضو</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="warn"><span class="cmd-name">/warn</span><span class="cmd-desc">تحذير عضو</span></label>
+                        </div>
+                        <div class="commands-column">
+                            <h3>العمود الثالث</h3>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="clear"><span class="cmd-name">/clear</span><span class="cmd-desc">مسح الرسائل في روم</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="lock"><span class="cmd-name">/lock</span><span class="cmd-desc">قفل روم لمنع الرسائل</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="setnick"><span class="cmd-name">/setnick</span><span class="cmd-desc">تعيين لقب لعضو</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="unlock"><span class="cmd-name">/unlock</span><span class="cmd-desc">فتح روم</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="vkick"><span class="cmd-name">/vkick</span><span class="cmd-desc">طرد عضو من روم صوتي</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-cmd="warns"><span class="cmd-name">/warns</span><span class="cmd-desc">عرض تحذيرات عضو</span></label>
+                        </div>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveModCommands()">💾 حفظ</button>
+                    </div>
+                </section>
+
+                <!-- 🤖 المشرف الآلي -->
+                <section id="automod" class="section">
+                    <h2>🤖 المشرف الآلي</h2>
+                    <p class="section-desc">حظر الكلمات البذيئة والروابط تلقائياً</p>
+                    <div class="settings-group">
+                        <h3>إعدادات التفعيل</h3>
+                        <label class="toggle"><input type="checkbox" id="am-enabled"><span class="toggle-slider"></span><span>تفعيل المشرف الآلي</span></label>
+                    </div>
+                    <div class="settings-group">
+                        <h3>الكلمات المحظورة</h3>
+                        <div class="tag-input" id="am-badwords">
+                            <div class="tags-container"></div>
+                            <input type="text" placeholder="اكتب الكلمة واضغط Enter" class="tag-input-field">
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>الاستثناءات</h3>
+                        <div class="form-row">
+                            <label>الرومات المستثناة</label>
+                            <div class="multi-select" id="am-except-channels">
+                                <div class="multi-select-display" onclick="this.nextElementSibling.classList.toggle('show')">
+                                    <span class="placeholder">اختر الرومات...</span>
+                                </div>
+                                <div class="multi-select-dropdown">
+                                    <input type="text" placeholder="بحث..." class="multi-select-search">
+                                    <div class="multi-select-options"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <label>الرتب المستثناة</label>
+                            <div class="multi-select" id="am-except-roles">
+                                <div class="multi-select-display" onclick="this.nextElementSibling.classList.toggle('show')">
+                                    <span class="placeholder">اختر الرتب...</span>
+                                </div>
+                                <div class="multi-select-dropdown">
+                                    <input type="text" placeholder="بحث..." class="multi-select-search">
+                                    <div class="multi-select-options"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>الإجراءات</h3>
+                        <label class="toggle"><input type="checkbox" id="am-action-delete" checked><span class="toggle-slider"></span><span>❌ حظر الرسالة</span></label>
+                        <label class="toggle"><input type="checkbox" id="am-action-alert"><span class="toggle-slider"></span><span>📢 إرسال تنبيه للروم</span></label>
+                        <label class="toggle"><input type="checkbox" id="am-action-timeout"><span class="toggle-slider"></span><span>🕒 إيقاف العضو مؤقتاً</span></label>
+                        <div class="form-row">
+                            <label>مدة الإيقاف (ثواني)</label>
+                            <input type="number" id="am-timeout-duration" value="60" min="10" max="86400">
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>الخيارات الإضافية</h3>
+                        <div class="feature-row">
+                            <span>كشف السبام</span>
+                            <button class="btn btn-config" onclick="toggleSubSection('am-antispam')">⚙️ إعداد</button>
+                        </div>
+                        <div id="am-antispam" class="sub-section" style="display:none">
+                            <label class="toggle"><input type="checkbox" id="am-spam-enabled"><span class="toggle-slider"></span><span>تفعيل كشف السبام</span></label>
+                            <div class="form-row"><label>الحد الأقصى للرسائل</label><input type="number" id="am-spam-threshold" value="5"></div>
+                        </div>
+                        <div class="feature-row">
+                            <span>فلترة الروابط</span>
+                            <button class="btn btn-config" onclick="toggleSubSection('am-antilinks')">⚙️ إعداد</button>
+                        </div>
+                        <div id="am-antilinks" class="sub-section" style="display:none">
+                            <label class="toggle"><input type="checkbox" id="am-links-enabled"><span class="toggle-slider"></span><span>تفعيل فلترة الروابط</span></label>
+                            <div class="form-row"><label>النطاقات المسموحة</label>
+                                <div class="tag-input" id="am-allowed-domains">
+                                    <div class="tags-container"></div>
+                                    <input type="text" placeholder="اكتب النطاق واضغط Enter" class="tag-input-field">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="feature-row">
+                            <span>سبام المنشن</span>
+                            <button class="btn btn-config" onclick="toggleSubSection('am-antimention')">⚙️ إعداد</button>
+                        </div>
+                        <div id="am-antimention" class="sub-section" style="display:none">
+                            <label class="toggle"><input type="checkbox" id="am-mention-enabled"><span class="toggle-slider"></span><span>تفعيل كشف سبام المنشن</span></label>
+                            <div class="form-row"><label>الحد الأقصى للمنشنات</label><input type="number" id="am-mention-threshold" value="5"></div>
+                        </div>
+                        <div class="feature-row">
+                            <span>الأحرف الكبيرة المفرطة</span>
+                            <button class="btn btn-config" onclick="toggleSubSection('am-anticaps')">⚙️ إعداد</button>
+                        </div>
+                        <div id="am-anticaps" class="sub-section" style="display:none">
+                            <label class="toggle"><input type="checkbox" id="am-caps-enabled"><span class="toggle-slider"></span><span>تفعيل كشف الأحرف الكبيرة</span></label>
+                            <div class="form-row"><label>النسبة المئوية</label><input type="number" id="am-caps-threshold" value="70" min="50" max="100"></div>
+                        </div>
+                        <div class="feature-row">
+                            <span>دعوات الديسكورد</span>
+                            <button class="btn btn-config" onclick="toggleSubSection('am-antiinvite')">⚙️ إعداد</button>
+                        </div>
+                        <div id="am-antiinvite" class="sub-section" style="display:none">
+                            <label class="toggle"><input type="checkbox" id="am-invite-enabled"><span class="toggle-slider"></span><span>تفعيل فلترة دعوات الديسكورد</span></label>
+                        </div>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveAutoMod()">💾 حفظ</button>
+                        <button class="btn btn-cancel" onclick="loadAutoMod()">❌ إلغاء</button>
+                    </div>
+                </section>
+
+                <!-- 🛡️ الحماية -->
+                <section id="protection" class="section">
+                    <h2>🛡️ الحماية</h2>
+                    <p class="section-desc">تأمين الخادم ضد التخريب أو الهجمات</p>
+                    <div class="settings-group">
+                        <h3>رتب الإشراف</h3>
+                        <p class="section-desc">إعداد الحدود والإجراءات للرتب التي لديها صلاحيات الإشراف</p>
+                        <div class="mod-roles-list" id="prot-mod-roles">
+                            <div class="empty-state">لم يتم تكوين رتب - انقر على زر + لإضافة رتبة</div>
+                        </div>
+                        <button class="btn btn-add" onclick="addModRole()">+ إضافة رتبة</button>
+                    </div>
+                    <div class="settings-group">
+                        <h3>تقييد على المالك</h3>
+                        <label class="toggle"><input type="checkbox" id="prot-restrict-owner"><span class="toggle-slider"></span><span>عند التفعيل، يمكن لمالك السيرفر فقط الوصول إلى لوحة التحكم</span></label>
+                    </div>
+                    <div class="settings-group">
+                        <h3>صلاحية لوحة التحكم</h3>
+                        <p class="section-desc">اختر مستوى الصلاحية المطلوب للوصول إلى لوحة التحكم</p>
+                        <select id="prot-dashboard-perm">
+                            <option value="administrator">المسؤول (صلاحية المسؤول)</option>
+                            <option value="manageGuild">إدارة السيرفر</option>
+                        </select>
+                    </div>
+                    <div class="settings-group">
+                        <h3>البوتات الموثوقة</h3>
+                        <p class="section-desc">أضف معرفات البوتات لاستثنائها من فحوصات الحماية</p>
+                        <div class="tag-input" id="prot-trusted-bots">
+                            <div class="tags-container"></div>
+                            <input type="text" placeholder="أدخل معرف البوت واضغط Enter" class="tag-input-field">
+                        </div>
+                        <small>يمكنك العثور على معرف البوت بالنقر بزر الماوس الأيمن عليه من Discord (يتطلب تمكين وضع المطور)</small>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveProtection()">💾 حفظ</button>
+                        <button class="btn btn-cancel" onclick="loadProtection()">❌ إلغاء</button>
+                    </div>
+                </section>
+
+                <!-- ⏱️ السجلات -->
+                <section id="logs" class="section">
+                    <h2>⏱️ السجلات (Logs)</h2>
+                    <p class="section-desc">تتبع ومراقبة كل ما يحدث في الخادم</p>
+
+                    <div class="logs-grid">
+                        <div class="logs-column">
+                            <h3>الأعضاء</h3>
+                            <div class="log-item"><span>👤 حظر عضو</span><div class="log-config"><select id="log-ban-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-ban-color" value="#ED4245"></div></div>
+                            <div class="log-item"><span>👤 إلغاء حظر عضو</span><div class="log-config"><select id="log-unban-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-unban-color" value="#57F287"></div></div>
+                            <div class="log-item"><span>👤 طرد عضو</span><div class="log-config"><select id="log-kick-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-kick-color" value="#FEE75C"></div></div>
+                            <div class="log-item"><span>👤 مهلة عضو</span><div class="log-config"><select id="log-timeout-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-timeout-color" value="#FEE75C"></div></div>
+                            <div class="log-item"><span>👤 تغيير اللقب</span><div class="log-config"><select id="log-nicknameChange-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-nicknameChange-color" value="#5865F2"></div></div>
+                            <div class="log-item"><span>👤 انضمام عضو</span><div class="log-config"><select id="log-memberJoin-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-memberJoin-color" value="#57F287"></div></div>
+                            <div class="log-item"><span>👤 مغادرة عضو</span><div class="log-config"><select id="log-memberLeave-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-memberLeave-color" value="#ED4245"></div></div>
+                            <div class="log-item"><span>👤 إعطاء رتبة</span><div class="log-config"><select id="log-roleAdd-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-roleAdd-color" value="#57F287"></div></div>
+                            <div class="log-item"><span>👤 إزالة رتبة</span><div class="log-config"><select id="log-roleRemove-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-roleRemove-color" value="#ED4245"></div></div>
+                        </div>
+                        <div class="logs-column">
+                            <h3>الرسائل</h3>
+                            <div class="log-item"><span>💬 حذف رسالة</span><div class="log-config"><select id="log-messageDelete-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-messageDelete-color" value="#ED4245"></div></div>
+                            <div class="log-item"><span>💬 تعديل رسالة</span><div class="log-config"><select id="log-messageEdit-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-messageEdit-color" value="#5865F2"></div></div>
+                            <div class="log-item"><span>💬 حذف رسائل</span><div class="log-config"><select id="log-bulkDelete-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-bulkDelete-color" value="#ED4245"></div></div>
+                        </div>
+                        <div class="logs-column">
+                            <h3>القنوات والرومات</h3>
+                            <div class="log-item"><span># إنشاء روم</span><div class="log-config"><select id="log-channelCreate-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-channelCreate-color" value="#57F287"></div></div>
+                            <div class="log-item"><span># حذف روم</span><div class="log-config"><select id="log-channelDelete-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-channelDelete-color" value="#ED4245"></div></div>
+                            <div class="log-item"><span># تعديل روم</span><div class="log-config"><select id="log-channelUpdate-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-channelUpdate-color" value="#5865F2"></div></div>
+                            <div class="log-item"><span># إنشاء ثريد</span><div class="log-config"><select id="log-threadCreate-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-threadCreate-color" value="#57F287"></div></div>
+                            <div class="log-item"><span># حذف ثريد</span><div class="log-config"><select id="log-threadDelete-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-threadDelete-color" value="#ED4245"></div></div>
+                            <div class="log-item"><span># تعديل ثريد</span><div class="log-config"><select id="log-threadUpdate-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-threadUpdate-color" value="#5865F2"></div></div>
+                        </div>
+                        <div class="logs-column">
+                            <h3>الرتب</h3>
+                            <div class="log-item"><span>🛡️ إنشاء رتبة</span><div class="log-config"><select id="log-roleCreate-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-roleCreate-color" value="#57F287"></div></div>
+                            <div class="log-item"><span>🛡️ حذف رتبة</span><div class="log-config"><select id="log-roleDelete-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-roleDelete-color" value="#ED4245"></div></div>
+                            <div class="log-item"><span>🛡️ تعديل رتبة</span><div class="log-config"><select id="log-roleUpdate-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-roleUpdate-color" value="#5865F2"></div></div>
+                        </div>
+                        <div class="logs-column">
+                            <h3>الصوت</h3>
+                            <div class="log-item"><span>🏃‍♂️ الانضمام للصوت</span><div class="log-config"><select id="log-voiceJoin-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-voiceJoin-color" value="#57F287"></div></div>
+                            <div class="log-item"><span>🏃‍♂️ مغادرة الصوت</span><div class="log-config"><select id="log-voiceLeave-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-voiceLeave-color" value="#ED4245"></div></div>
+                            <div class="log-item"><span>🏃‍♂️ نقل في الصوت</span><div class="log-config"><select id="log-voiceMove-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-voiceMove-color" value="#5865F2"></div></div>
+                            <div class="log-item"><span>🎙️ حالة الصوت</span><div class="log-config"><select id="log-voiceState-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-voiceState-color" value="#5865F2"></div></div>
+                            <div class="log-item"><span>🎙️ قطع الصوت</span><div class="log-config"><select id="log-voiceDisconnect-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-voiceDisconnect-color" value="#ED4245"></div></div>
+                            <div class="log-item"><span>🎙️ التبديل الصوتي</span><div class="log-config"><select id="log-voiceMute-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-voiceMute-color" value="#ED4245"></div></div>
+                        </div>
+                        <div class="logs-column">
+                            <h3>السيرفر</h3>
+                            <div class="log-item"><span>⚙️ تعديل السيرفر</span><div class="log-config"><select id="log-serverUpdate-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-serverUpdate-color" value="#5865F2"></div></div>
+                            <div class="log-item"><span>⚙️ دعوات السيرفر</span><div class="log-config"><select id="log-serverInvites-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-serverInvites-color" value="#5865F2"></div></div>
+                            <div class="log-item"><span>⚙️ تعديل الإيموجيات</span><div class="log-config"><select id="log-emojiUpdate-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-emojiUpdate-color" value="#5865F2"></div></div>
+                            <div class="log-item"><span>⚙️ تعديل الملصقات</span><div class="log-config"><select id="log-stickerUpdate-channel" class="log-channel-select"><option value="">اختر الروم...</option></select><input type="color" id="log-stickerUpdate-color" value="#5865F2"></div></div>
+                        </div>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveLogs()">💾 حفظ الكل</button>
+                    </div>
+                </section>
+
+                <!-- 🎟️ التذاكر -->
+                <section id="tickets" class="section">
+                    <h2>🎟️ التذاكر (Tickets)</h2>
+                    <p class="section-desc">فتح تذاكر الدعم الفني للأعضاء</p>
+                    <div class="settings-group">
+                        <label class="toggle"><input type="checkbox" id="tkt-enabled"><span class="toggle-slider"></span><span>تفعيل نظام التذاكر</span></label>
+                        <div class="form-row"><label>فئة القنوات</label><select id="tkt-category"><option value="">اختر الفئة...</option></select></div>
+                        <div class="form-row"><label>رسالة التذكرة</label><textarea id="tkt-message" rows="3" placeholder="مرحباً! كيف نقدر نساعدك؟"></textarea></div>
+                        <label class="toggle"><input type="checkbox" id="tkt-claim"><span class="toggle-slider"></span><span>تفعيل نظام الاستلام</span></label>
+                        <label class="toggle"><input type="checkbox" id="tkt-close-reason" checked><span class="toggle-slider"></span><span>طلب سبب عند الإغلاق</span></label>
+                        <label class="toggle"><input type="checkbox" id="tkt-transcript" checked><span class="toggle-slider"></span><span>حفظ نسخة من المحادثة</span></label>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveTickets()">💾 حفظ</button>
+                    </div>
+                </section>
+
+                <!-- 👤 الترحيب -->
+                <section id="welcome" class="section">
+                    <h2>👤 الترحيب</h2>
+                    <p class="section-desc">إرسال رسائل تلقائية عند انضمام الأعضاء الجدد</p>
+                    <div class="settings-group">
+                        <label class="toggle"><input type="checkbox" id="wel-enabled"><span class="toggle-slider"></span><span>تفعيل الترحيب</span></label>
+                        <div class="form-row"><label>قناة الترحيب</label><select id="wel-channel"><option value="">اختر الروم...</option></select></div>
+                        <div class="form-row"><label>رسالة الترحيب</label><textarea id="wel-message" rows="3" placeholder="مرحباً {user} في {server}!"></textarea><small>المتغيرات: {user} = ذكر المستخدم, {server} = اسم السيرفر</small></div>
+                        <label class="toggle"><input type="checkbox" id="wel-embed"><span class="toggle-slider"></span><span>إرسال كـ Embed</span></label>
+                        <div class="form-row"><label>رتبة تلقائية</label><select id="wel-auto-role"><option value="">بدون رتبة</option></select></div>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveWelcome()">💾 حفظ</button>
+                    </div>
+                </section>
+
+                <!-- ⌨️ الأوامر -->
+                <section id="utility-commands" class="section">
+                    <h2>⌨️ الأوامر</h2>
+                    <p class="section-desc">التحكم في الأوامر المتاحة وصلاحياتها</p>
+                    <div class="commands-grid">
+                        <div class="commands-column">
+                            <h3>العمود الأول</h3>
+                            <label class="cmd-toggle"><input type="checkbox" data-ucmd="user"><span class="cmd-name">/user</span><span class="cmd-desc">عرض معلومات المستخدم</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-ucmd="ping"><span class="cmd-name">/ping</span><span class="cmd-desc">فحص وقت استجابة البوت</span></label>
+                        </div>
+                        <div class="commands-column">
+                            <h3>العمود الثاني</h3>
+                            <label class="cmd-toggle"><input type="checkbox" data-ucmd="server"><span class="cmd-name">/server</span><span class="cmd-desc">عرض معلومات السيرفر</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-ucmd="banner"><span class="cmd-name">/banner</span><span class="cmd-desc">عرض بانر المستخدم أو الخادم</span></label>
+                        </div>
+                        <div class="commands-column">
+                            <h3>العمود الثالث</h3>
+                            <label class="cmd-toggle"><input type="checkbox" data-ucmd="roles"><span class="cmd-name">/roles</span><span class="cmd-desc">عرض قائمة رتب السيرفر</span></label>
+                            <label class="cmd-toggle"><input type="checkbox" data-ucmd="avatar"><span class="cmd-name">/avatar</span><span class="cmd-desc">عرض صورة المستخدم</span></label>
+                        </div>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveUtilityCommands()">💾 حفظ</button>
+                    </div>
+                </section>
+
+                <!-- 💬 الرد التلقائي -->
+                <section id="auto-reply" class="section">
+                    <h2>💬 الرد التلقائي</h2>
+                    <p class="section-desc">إعداد ردود جاهزة على كلمات محددة</p>
+                    <div class="settings-group">
+                        <label class="toggle"><input type="checkbox" id="ar-enabled"><span class="toggle-slider"></span><span>تفعيل الرد التلقائي</span></label>
+                    </div>
+                    <div class="settings-group">
+                        <h3>الردود</h3>
+                        <div id="ar-replies-list"></div>
+                        <button class="btn btn-add" onclick="addAutoReply()">+ إضافة رد</button>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveAutoReply()">💾 حفظ</button>
+                    </div>
+                </section>
+
+                <!-- 🖼️ صانع الإمبد -->
+                <section id="embed-maker" class="section">
+                    <h2>🖼️ صانع الإمبد (Embed)</h2>
+                    <p class="section-desc">تصميم رسائل منسقة واحترافية</p>
+                    <div class="settings-group">
+                        <div class="form-row"><label>العنوان</label><input type="text" id="em-title" placeholder="عنوان الإمبد"></div>
+                        <div class="form-row"><label>الوصف</label><textarea id="em-desc" rows="3" placeholder="وصف الإمبد"></textarea></div>
+                        <div class="form-row"><label>اللون</label><div class="color-picker-row"><input type="color" id="em-color" value="#5865F2"><input type="text" id="em-color-text" value="#5865F2" maxlength="7"></div></div>
+                        <div class="form-row"><label>رابط الصورة</label><input type="text" id="em-image" placeholder="https://example.com/image.png"></div>
+                        <div class="form-row"><label>رابط الصورة المصغرة</label><input type="text" id="em-thumbnail" placeholder="https://example.com/thumb.png"></div>
+                        <div class="form-row"><label>نص الفوتر</label><input type="text" id="em-footer" placeholder="نص أسفل الإمبد"></div>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveEmbed()">💾 حفظ</button>
+                    </div>
+                </section>
+
+                <!-- 📝 نظام التقديم -->
+                <section id="applications" class="section">
+                    <h2>📝 نظام التقديم</h2>
+                    <p class="section-desc">نماذج لتقديم طلبات الإدارة أو الانضمام</p>
+                    <div class="settings-group">
+                        <label class="toggle"><input type="checkbox" id="app-enabled"><span class="toggle-slider"></span><span>تفعيل نظام التقديم</span></label>
+                        <div class="form-row"><label>قناة التقديم</label><select id="app-channel"><option value="">اختر الروم...</option></select></div>
+                        <div class="form-row"><label>قناة القبول</label><select id="app-accept-channel"><option value="">اختر الروم...</option></select></div>
+                        <div class="form-row"><label>قناة الرفض</label><select id="app-reject-channel"><option value="">اختر الروم...</option></select></div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>الأسئلة</h3>
+                        <div id="app-questions-list"></div>
+                        <button class="btn btn-add" onclick="addAppQuestion()">+ إضافة سؤال</button>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveApplications()">💾 حفظ</button>
+                    </div>
+                </section>
+
+                <!-- 🎨 الألوان -->
+                <section id="colors" class="section">
+                    <h2>🎨 الألوان</h2>
+                    <p class="section-desc">إتاحة اختيار ألوان الرتب للأعضاء</p>
+                    <div class="settings-group">
+                        <label class="toggle"><input type="checkbox" id="clr-enabled"><span class="toggle-slider"></span><span>تفعيل نظام الألوان</span></label>
+                    </div>
+                    <div class="settings-group">
+                        <h3>الألوان المتاحة</h3>
+                        <div id="clr-colors-list"></div>
+                        <button class="btn btn-add" onclick="addColor()">+ إضافة لون</button>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveColors()">💾 حفظ</button>
+                    </div>
+                </section>
+
+                <!-- 🏆 المستويات -->
+                <section id="levels" class="section">
+                    <h2>🏆 نظام المستويات (Levels)</h2>
+                    <p class="section-desc">كسب نقاط خبرة ورتب عبر التفاعل</p>
+                    <div class="settings-group">
+                        <label class="toggle"><input type="checkbox" id="lvl-enabled"><span class="toggle-slider"></span><span>تفعيل نظام المستويات</span></label>
+                        <div class="form-row"><label>نقاط الخبرة لكل رسالة</label><input type="number" id="lvl-xp" value="10" min="1"></div>
+                        <div class="form-row"><label>مضاعف الخبرة</label><input type="number" id="lvl-multiplier" value="1" min="0.5" step="0.5"></div>
+                        <div class="form-row"><label>رسالة الترقية</label><input type="text" id="lvl-msg" placeholder="مبروك {user}! وصلت مستوى {level} 🎉"></div>
+                        <div class="form-row"><label>قناة رسالة الترقية</label><select id="lvl-channel"><option value="">نفس القناة</option></select></div>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveLevels()">💾 حفظ</button>
+                    </div>
+                </section>
+
+                <!-- 📜 القواعد -->
+                <section id="rules" class="section">
+                    <h2>📜 القواعد</h2>
+                    <p class="section-desc">عرض شروط وقوانين الخادم للأعضاء</p>
+                    <div class="settings-group">
+                        <label class="toggle"><input type="checkbox" id="rul-enabled"><span class="toggle-slider"></span><span>تفعيل القواعد</span></label>
+                        <div class="form-row"><label>قناة القواعد</label><select id="rul-channel"><option value="">اختر الروم...</option></select></div>
+                        <div class="form-row"><label>محتوى القواعد</label><textarea id="rul-content" rows="8" placeholder="1. الاحترام المتبادل&#10;2. ممنوع السبام&#10;3. ..."></textarea></div>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveRules()">💾 حفظ</button>
+                        <button class="btn btn-preview" onclick="previewRules()">👁️ معاينة</button>
+                    </div>
+                </section>
+
+                <!-- 🤖 إضافات البوت -->
+                <section id="bots" class="section">
+                    <h2>🤖 إضافات البوت</h2>
+                    <p class="section-desc">إدارة البوتات المضافة للسيرفر</p>
+                    <div class="settings-group">
+                        <label class="toggle"><input type="checkbox" id="bots-enabled"><span class="toggle-slider"></span><span>تفعيل قناة إضافات البوت</span></label>
+                        <div class="form-row"><label>قناة الإضافات</label><select id="bots-channel"><option value="">اختر الروم...</option></select></div>
+                        <div class="form-row"><label>عنوان القناة</label><input type="text" id="bots-title" placeholder="🤖 إضافات البوت"></div>
+                        <div class="form-row"><label>وصف القناة</label><textarea id="bots-desc" rows="2" placeholder="أضف بوتات جديدة للسيرفر..."></textarea></div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>البوتات المضافة</h3>
+                        <div id="bots-list" class="bots-grid"></div>
+                        <button class="btn btn-add" onclick="addBotEntry()">+ إضافة بوت</button>
+                    </div>
+                    <div class="save-bar">
+                        <button class="btn btn-save" onclick="saveBots()">💾 حفظ</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
